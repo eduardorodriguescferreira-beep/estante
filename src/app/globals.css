@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Paleta "papel e tinta": fundo creme, texto escuro, destaque cor de couro. */
+@theme {
+  --color-papel: #faf7f2;
+  --color-tinta: #1f1b16;
+  --color-couro: #8a4b2a;
+  --color-couro-escuro: #6d3a20;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Campos de formulário com aparência consistente no iOS e Android. */
+@layer components {
+  .campo {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-tinta outline-none
+      focus:border-couro focus:ring-2 focus:ring-couro/20;
+  }
+  .rotulo {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-stone-500;
+  }
+  .btn-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold
+      transition active:scale-[0.98] disabled:opacity-50 bg-couro text-white hover:bg-couro-escuro;
+  }
+  .btn-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold
+      transition active:scale-[0.98] disabled:opacity-50 border border-stone-300 bg-white text-tinta hover:bg-stone-50;
+  }
+  .chip {
+    @apply shrink-0 rounded-full border px-3 py-1.5 text-sm whitespace-nowrap transition;
+  }
+}
